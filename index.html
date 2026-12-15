@@ -37,7 +37,7 @@ const down=()=>{scr.scrollTop=scr.scrollHeight};
 async function say(text,cls='',speed=14){
   const d=document.createElement('div');d.className='l '+cls;
   const t=document.createTextNode('');d.append(t,cur);out.append(d);
-  for(const ch of text){t.data+=ch;if(speed)await sleep(speed);if(ch==='\n')down();}
+  for(const ch of text){t.data+=ch;if(speed)await sleep(speed);if(ch==='\n'||t.data.length%6===0)down();}
   down();return d;
 }
 async function bar(label,ms=800,cls='dim'){
@@ -106,8 +106,7 @@ async function stage1(){
     ['support.contact()','NOT_RECOMMENDED']
   ];
   for(const [k,v] of mods){
-    await say('> import '+k.split('(')[0].replace(/\./g,'_')+'.so','dim',10); 
-    await bar('  loading',420);
+    await bar('> import '+k.split('(')[0].replace(/\./g,'_')+'.so',420);
     await say('  '+k+' => '+v,'hot',16);
   }
   await say('\nall modules loaded: 0 errors, 0 warnings');
