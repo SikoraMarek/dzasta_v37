@@ -43,7 +43,7 @@ async function say(text,cls='',speed=14){
 async function bar(label,ms=800,cls='dim'){
   const d=document.createElement('div');d.className='l '+cls;
   const t=document.createTextNode('');d.append(t,cur);out.append(d);
-  const n=20;
+  const n=10;
   for(let i=0;i<=n;i++){t.data=label+' ['+'#'.repeat(i)+'.'.repeat(n-i)+'] '+String(Math.round(i/n*100)).padStart(3)+'%';await sleep(ms/n);}
   down();
 }
