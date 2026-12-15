@@ -43,7 +43,7 @@ async function say(text,cls='',speed=14){
 async function bar(label,ms=800,cls='dim'){
   const d=document.createElement('div');d.className='l '+cls;
   const t=document.createTextNode('');d.append(t,cur);out.append(d);
-  const n=10;
+  const n=7;
   for(let i=0;i<=n;i++){t.data=label+' ['+'#'.repeat(i)+'.'.repeat(n-i)+'] '+String(Math.round(i/n*100)).padStart(3)+'%';await sleep(ms/n);}
   down();
 }
@@ -98,7 +98,7 @@ async function stage1(){
   await say('$ sudo ./init_birthday --user=Dżasta --age=37','hot');
   await bar('mounting /lib/friendship',700);
   const mods=[
-    ['decision.respect(Dzasta`s_decision)','ACCEPTED_AND_RESPECTED'],
+    ['respect(Dzasta`s_decision)','ACCEPTED_AND_RESPECTED'],
     ['motivation','FRIENDSHIP'],
     ['expectations','NULL'],
     ['obligations','NULL'],
