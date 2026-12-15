@@ -37,7 +37,7 @@ const down=()=>{scr.scrollTop=scr.scrollHeight};
 async function say(text,cls='',speed=14){
   const d=document.createElement('div');d.className='l '+cls;
   const t=document.createTextNode('');d.append(t,cur);out.append(d);
-  for(const ch of text){t.data+=ch;if(speed)await sleep(speed);if(ch==='\n'||t.data.length%6===0)down();}
+  for(const ch of text){t.data+=ch;if(speed)await sleep(speed);}
   down();return d;
 }
 async function bar(label,ms=800,cls='dim'){
@@ -98,15 +98,16 @@ async function stage1(){
   await say('$ sudo ./init_birthday --user=Dżasta --age=37','hot');
   await bar('mounting /lib/friendship',700);
   const mods=[
-    ['decision.respect(Dżasta`s_decision)','ACCEPTED_AND_RESPECTED'],
-    ['motivation','"friendship"'],
-    ['expectations','null'],
-    ['obligations','null'],
+    ['decision.respect(Dzasta`s_decision)','ACCEPTED_AND_RESPECTED'],
+    ['motivation','FRIENDSHIP'],
+    ['expectations','NULL'],
+    ['obligations','NULL'],
     ['emotions.positive.init()','SUCCESS'],
     ['support.contact()','NOT_RECOMMENDED']
   ];
   for(const [k,v] of mods){
-    await say('> import '+k.split('(')[0].replace(/\./g,'_')+'.so','dim',10) bar('  loading',420);
+    await say('> import '+k.split('(')[0].replace(/\./g,'_')+'.so','dim',10); 
+    await bar('  loading',420);
     await say('  '+k+' => '+v,'hot',16);
   }
   await say('\nall modules loaded: 0 errors, 0 warnings');
