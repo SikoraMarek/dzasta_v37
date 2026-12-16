@@ -133,7 +133,7 @@ async function stage2(){
   for(const row of GIFT.split('\n'))await say(row,'hot',2);
   await sleep(500);
   await say('\n$ cat wishes.txt');
-  await say('Wszystkiego co najlepsze! Spełnienia najskrytszych marzeń! Niech złe chwile odejdą w niepamięć, a w sercu rozkwitnie spokój, radość i miłość!','wish',32);
+  await say('Wszystkiego co najlepsze Tinqa! Spełnienia najskrytszych marzeń! Niech złe chwile odejdą w niepamięć, a w sercu rozkwitnie spokój, radość i miłość!','wish',32);
   await sleep(600);
   await confirm('Proceed to shutdown? [Y]');
 }
@@ -141,7 +141,7 @@ async function stage3(){
   fireworks(false);out.textContent='';
   await say('$ ./shutdown --clean-memory','hot');
   for(const s of ['flushing cache','freeing heap','zeroing buffers','wiping /tmp'])await bar(s.padEnd(24),520);
-  await say('\nmemories => ARCHIVED\nmemory in use: 0 bytes\nsystem halted.\n');
+  await say('\nmemories => ARCHIVED\nmemory in use: 0 bytes\nsystem halted.\n$admin => log out\n');
   await sleep(700);
   await say('THE END','end',120);
 }
