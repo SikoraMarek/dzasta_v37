@@ -113,7 +113,7 @@ async function stage1(){
   await say('\nall modules loaded: 0 errors, 0 warnings');
   await confirm('Proceed to birthday render? [Y]');
 }
-const G=String.raw`          *  *  *
+const GIFT=String.raw`          *  *  *
          *|_*|_*|*_
      .-''|* |* |*| ''-.
      |'-............-'|
@@ -122,7 +122,7 @@ const G=String.raw`          *  *  *
    ,-|'-' '-'  '-' '-'|-,
  /'  \._            _./  '\
  '._    '""""""""""'    _.'
-    '''--..........--'''`.split('\n');
+    '''--..........--'''`;
 async function stage2(){
   out.textContent='';
   await say('$ ./render_gift --size=XL --fireworks=on','hot');
