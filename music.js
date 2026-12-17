@@ -1,5 +1,5 @@
 /* muzyka.js — zapętlona muzyka 8-bit (Web Audio), bez przycisku wyłączania.
-   Dwa utwory: 'main' (z pliku 8bit-loop-120bpm.json) i 'wish' (życzenia).
+   Dwa utwory: 'main' (z pliku 8bit-loop-120bpm.json) i 'wish' (Happy Birthday, gra raz i wraca do 'main').
    Przełączanie: setMusic('wish') / setMusic('main').
    Dźwięk ruszy przy pierwszym dotknięciu/klawiszu (wymóg przeglądarek). */
 (function () {
@@ -36,22 +36,26 @@
     ]
   };
 
-  /* ---------- UTWÓR 2: wish (zastępczy, wesoły, C-dur) ----------
-     nuta: [krok, MIDI, długość w krokach (domyślnie 2)] */
-  const HATS = [[2, 67], [6, 67], [10, 67], [14, 67]];
-  const arp = (a, b, c) => [[0, a], [2, b], [4, c], [6, b], [8, a], [10, b], [12, c], [14, b]];
+  /* ---------- UTWÓR 2: wish — "Happy Birthday to You" (gra raz, potem wraca 'main') ----------
+     takt 3/4 = 12 kroków (szesnastek); nuta: [krok, MIDI, długość w krokach] */
+  const Cm = [64, 67], Gm = [59, 62];
+  const bar = (lead, bass, c) => [
+    lead, [[4, c[0], 2], [4, c[1], 2], [8, c[0], 2], [8, c[1], 2]], [[0, bass, 3]], [], []
+  ];
   const WISH = {
-    bpm: 140, order: [0, 1, 2, 3],
-    drums: ['2000200020002000', '0000200000002000', '0202020202020202', '0000000000000000'],
+    bpm: 112, steps: 12, start: 8, once: true, next: 'main',
+    order: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    drums: ['000000000000', '000000000000', '000000000000', '000000000000'],
     P: [
-      [[[0, 72], [2, 76], [4, 79], [6, 76], [8, 84, 4], [12, 79], [14, 76]],
-       arp(60, 64, 67), [[0, 48, 3], [4, 48, 3], [8, 55, 3], [12, 52, 3]], [], HATS],
-      [[[0, 69], [2, 72], [4, 76], [6, 72], [8, 81, 4], [12, 76], [14, 72]],
-       arp(57, 60, 64), [[0, 45, 3], [4, 45, 3], [8, 52, 3], [12, 48, 3]], [], HATS],
-      [[[0, 65], [2, 69], [4, 72], [6, 69], [8, 77, 4], [12, 72], [14, 69]],
-       arp(53, 57, 60), [[0, 41, 3], [4, 41, 3], [8, 48, 3], [12, 45, 3]], [], HATS],
-      [[[0, 67], [2, 71], [4, 74], [6, 71], [8, 79, 4], [12, 74], [14, 67]],
-       arp(55, 59, 62), [[0, 43, 3], [4, 43, 3], [8, 50, 3], [12, 47, 3]], [], HATS]
+      [[[8, 67, 3], [11, 67, 1]], [], [], [], []],                                   // zaśpiew: Hap-py
+      bar([[0, 69, 4], [4, 67, 4], [8, 72, 4]], 48, Cm),                             // birth-day to
+      bar([[0, 71, 8], [8, 67, 3], [11, 67, 1]], 43, Gm),                            // you / Hap-py
+      bar([[0, 69, 4], [4, 67, 4], [8, 74, 4]], 43, Gm),                             // birth-day to
+      bar([[0, 72, 8], [8, 67, 3], [11, 67, 1]], 48, Cm),                            // you / Hap-py
+      bar([[0, 79, 4], [4, 76, 4], [8, 72, 4]], 48, Cm),                             // birth-day dear
+      bar([[0, 71, 4], [4, 69, 4], [8, 77, 3], [11, 77, 1]], 43, Gm),                // Name / Hap-py
+      bar([[0, 76, 4], [4, 72, 4], [8, 74, 4]], 43, Gm),                             // birth-day to
+      bar([[0, 72, 12]], 48, Cm)                                                     // you
     ]
   };
   const SONGS = { main: MAIN, wish: WISH };
@@ -157,9 +161,13 @@
     let next = ac.currentTime + 0.15;
     const tick = () => {
       while (next < ac.currentTime + 0.5) {
-        if (want !== cur) { cur = want; pos = 0; }   // zmiana utworu od nowa
-        const song = SONGS[cur], sd = 60 / song.bpm / 4;
-        const s = pos % STEPS, pat = song.P[song.order[Math.floor(pos / STEPS) % song.order.length]];
+        if (want !== cur) { cur = want; pos = SONGS[cur].start || 0; }   // zmiana utworu od nowa
+        let song = SONGS[cur], len = song.steps || STEPS;
+        if (song.once && pos >= song.order.length * len) {                // koniec utworu jednorazowego
+          cur = want = song.next || 'main'; song = SONGS[cur]; pos = song.start || 0; len = song.steps || STEPS;
+        }
+        const sd = 60 / song.bpm / 4;
+        const s = pos % len, pat = song.P[song.order[Math.floor(pos / len) % song.order.length]];
         pat.forEach((notes, ch) => notes.forEach(n => { if (n[0] === s) tone(ch, n[1], next, (n[2] || 2) * sd); }));
         song.drums.forEach((row, l) => { const c = +row[s]; if (c) DR[l](next, 0.18 * c); });
         next += sd; pos++;
