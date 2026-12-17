@@ -107,7 +107,7 @@ async function stage1(){
     ['obligations.init()','NULL'],
     ['emotions.init()','POSITIVE'],
     ['support()','AVAILABLE'],
-    ['support.contact()','NOT RECOMMENDED']
+    ['support.contact()','NOT REQUIRED']
   ];
   for(const [k,v] of mods){
     await bar('> import '+k.split('(')[0].replace(/\./g,'_')+'.so',420);
